@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#7fc79c" stroke-width="3">
+<rect x="40" y="40" width="920" height="1420"/><path d="M40 750H960"/><circle cx="500" cy="750" r="150"/><circle cx="500" cy="750" r="6" fill="#7fc79c"/>
+<path d="M230 40V270H770V40M360 40V120H640V40M230 1460V1230H770V1460M360 1460V1380H640V1460"/>
+<path d="M390 270Q500 350 610 270M390 1230Q500 1150 610 1230M40 75Q75 75 75 40M925 40Q925 75 960 75M40 1425Q75 1425 75 1460M925 1460Q925 1425 960 1425"/>
+</svg>

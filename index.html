@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATCHDAY · EPL 일정·전적·라인업</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/lineup.js" defer></script>
+  <script src="js/match.js" defer></script>
+  <script src="js/best11.js" defer></script>
+  <script src="js/predict.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</head>
+<body>
+  <!-- A1 시맨틱 태그 / L4 Sticky 헤더 -->
+  <header class="header">
+    <div class="header__inner">
+      <a class="header__logo" href="#home" data-page="home">
+        <img class="header__logo-img" src="images/ball.svg" alt="MATCHDAY 축구공 아이콘" width="32" height="32">
+        <span>MATCHDAY</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="주요 메뉴">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#matches" data-page="matches">일정·결과</a></li>
+          <li><a class="nav__link" href="#standings" data-page="standings">순위</a></li>
+          <li><a class="nav__link" href="#record" data-page="record">팀 전적</a></li>
+          <li><a class="nav__link" href="#predict" data-page="predict">승부예측</a></li>
+          <li><a class="nav__link" href="#lineup" data-page="lineup">라인업</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="button button--ghost" id="themeButton" type="button" aria-pressed="false">라이트 모드</button>
+        <button class="button button--ghost header__menu" id="menuButton" type="button" aria-controls="nav" aria-expanded="false">메뉴</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="page-view page-view--active" data-page-view="home" id="page-home">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">THE HOME OF PREMIER LEAGUE</p>
+        <h1 class="hero__title" id="heroTitle">오늘 밤도<br>프리미어리그</h1>
+        <p class="hero__text">경기의 모든 순간을 한곳에서. 2026-27 프리미어리그 일정과 기록을 확인하세요.</p>
+        <div class="hero__actions">
+          <a class="hero__cta" href="#matches" data-page="matches">경기 일정 확인 <span aria-hidden="true">↗</span></a>
+          <a class="hero__secondary" href="#standings" data-page="standings">리그 순위 보기</a>
+        </div>
+        <div class="ticker">
+          <h2 class="ticker__label">주요 경기</h2>
+          <div class="ticker__text" id="tickerText">경기 정보를 불러오는 중…</div>
+          <button class="ticker__button" id="tickerButton" type="button" aria-label="일시정지" title="일시정지"><span class="ticker__icon" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <aside class="hero-feature" aria-label="주요 경기 미리보기">
+        <div class="hero-feature__top"><span class="live-dot"></span><span id="heroFeatureLabel">MATCH CENTER</span><span class="hero-feature__round">2026/27</span></div>
+        <p class="hero-feature__kicker">NEXT BIG MATCH</p>
+        <div id="heroFeatureMatch" class="hero-feature__match"><strong>경기 정보를 불러오는 중</strong></div>
+        <div class="hero-feature__footer"><span id="heroFeatureDate">일정 업데이트 중</span><a href="#matches" data-page="matches">전체 일정 <b>↗</b></a></div>
+      </aside>
+    </section>
+
+    <section class="overview" aria-label="시즌 한눈에 보기">
+      <div class="overview__heading"><span class="eyebrow">THE SEASON AT A GLANCE</span><p>프리미어리그 한눈에 보기</p></div>
+      <div class="overview__grid">
+        <article class="overview-card"><span class="overview-card__label">전체 경기</span><strong id="overviewPlayed">—</strong><span class="overview-card__hint">종료된 경기</span></article>
+        <article class="overview-card"><span class="overview-card__label">총 득점</span><strong id="overviewGoals">—</strong><span class="overview-card__hint">리그 전체 득점</span></article>
+        <article class="overview-card"><span class="overview-card__label">참여 팀</span><strong id="overviewTeams">—</strong><span class="overview-card__hint">데이터 기준</span></article>
+        <article class="overview-card overview-card--highlight"><span class="overview-card__label">다음 경기</span><strong id="overviewNext">—</strong><span class="overview-card__hint" id="overviewNextTime">일정을 불러오는 중</span></article>
+      </div>
+      <p class="overview__updated" id="dataUpdated">데이터를 불러오는 중…</p>
+      <section class="favorites-panel" aria-labelledby="favoritesTitle">
+        <div class="favorites-panel__head">
+          <div><span class="eyebrow">YOUR MATCHDAY</span><h2 id="favoritesTitle">관심 구단</h2><p>순위표의 ☆ 버튼으로 팀을 추가하세요.</p></div>
+          <button class="button button--accent" id="notifyButton" type="button">경기 알림 켜기</button>
+        </div>
+        <div id="favoriteTeams" class="favorite-teams"><p class="empty">아직 관심 구단이 없습니다.</p></div>
+        <p class="favorites-panel__hint" id="notifyStatus">알림은 브라우저가 열려 있고 알림 권한을 허용한 경우에만 작동합니다.</p>
+      </section>
+    </section>
+
+    <div class="status" id="status" role="alert" hidden>
+      <p class="status__text" id="statusText"></p>
+      <button class="button" id="retryButton" type="button">다시 시도</button>
+    </div>
+
+    </div>
+
+    <div class="page-view" data-page-view="matches" id="page-matches">
+      <div class="page-heading"><span class="page-heading__eyebrow">MATCH CENTER / 01</span><h2 class="page-heading__title">경기 일정 <em>&</em> 결과</h2><p>이번 라운드의 흐름을 확인하고 경기별 기록을 살펴보세요.</p></div>
+    <section class="section" id="matches" aria-labelledby="matchesTitle">
+      <div class="section__head">
+        <h3 class="section__title" id="matchesTitle">일정·결과</h3>
+        <div class="tabs">
+          <button class="tabs__button tabs__button--active" type="button" data-tab="results" aria-pressed="true">지난 결과</button>
+          <button class="tabs__button" type="button" data-tab="fixtures" aria-pressed="false">예정 경기</button>
+        </div>
+      </div>
+      <ul class="matches" id="matchList"></ul>
+      <button class="button section__more" id="moreButton" type="button" hidden>더 보기</button>
+    </section>
+
+    </div>
+
+    <div class="page-view" data-page-view="standings" id="page-standings">
+      <div class="page-heading"><span class="page-heading__eyebrow">LEAGUE TABLE / 02</span><h2 class="page-heading__title">리그 <em>순위</em></h2><p>승점부터 최근 5경기 흐름까지, 리그 판도를 한눈에.</p></div>
+    <section class="section" id="standings" aria-labelledby="standingsTitle">
+      <h3 class="section__title" id="standingsTitle">순위표</h3>
+      <p class="section__note">불러온 경기 결과로 직접 계산한 참고용 순위입니다. 공식 EPL 순위와 다를 수 있으며, 징계 승점 삭감·승자승 등 공식 타이브레이커는 반영하지 않습니다. ☆ 버튼으로 관심 구단을 저장할 수 있어요.</p>
+      <div class="table-legend" aria-label="순위 구간 안내"><span><i class="legend-dot legend-dot--ucl"></i> 챔피언스리그 진출권 (1~4위)</span><span><i class="legend-dot legend-dot--relegation"></i> 강등권 (하위 3팀)</span><span class="table-legend__hint">최근 5경기: W 승 · D 무 · L 패</span></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">순위</th><th scope="col" class="table__team">팀</th><th scope="col">경기</th>
+              <th scope="col" class="table__optional">승</th><th scope="col" class="table__optional">무</th><th scope="col" class="table__optional">패</th>
+              <th scope="col">득실</th><th scope="col">승점</th><th scope="col" class="table__form">최근 5경기</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    </div>
+
+    <div class="page-view" data-page-view="record" id="page-record">
+      <div class="page-heading"><span class="page-heading__eyebrow">TEAM ANALYTICS / 03</span><h2 class="page-heading__title">팀 전적 <em>분석</em></h2><p>두 팀의 기록을 비교하고 경기 흐름을 데이터로 확인하세요.</p></div>
+    <section class="section" id="record" aria-labelledby="recordTitle">
+      <h3 class="section__title" id="recordTitle">팀 전적 검색</h3>
+      <!-- U7 폼 유효성 검사 -->
+      <form class="search" id="searchForm" novalidate>
+        <div class="search__field">
+          <label class="search__label" for="teamInput">팀 이름 (필수)</label>
+          <input class="search__input" id="teamInput" name="team" list="teamOptions" placeholder="예: 토트넘, 맨유, Arsenal" autocomplete="off" required aria-describedby="formError">
+        </div>
+        <div class="search__field">
+          <label class="search__label" for="rivalInput">상대 팀 (선택)</label>
+          <input class="search__input" id="rivalInput" name="rival" list="teamOptions" placeholder="맞대결을 볼 팀" autocomplete="off" aria-describedby="formError">
+        </div>
+        <button class="button button--accent search__submit" type="submit">전적 보기</button>
+        <datalist id="teamOptions"></datalist>
+        <p class="search__error" id="formError" role="alert"></p>
+      </form>
+      <div id="recordResult" aria-live="polite"></div>
+    </section>
+
+    </div>
+
+    <div class="page-view" data-page-view="predict" id="page-predict">
+      <div class="page-heading"><span class="page-heading__eyebrow">PREDICTION LAB / 04</span><h2 class="page-heading__title">승부 <em>예측</em></h2><p>시즌 데이터를 바탕으로 나만의 스코어를 예측해 보세요.</p></div>
+    <section class="section" id="predict" aria-labelledby="predictTitle">
+      <h3 class="section__title" id="predictTitle">승부예측</h3>
+      <p class="section__note">킥오프 전에 점수를 예측하세요. 점수까지 맞히면 3점, 승·무·패만 맞히면 1점입니다. 예측은 이 브라우저에만 저장돼요.</p>
+      <div class="predict-method"><span class="predict-method__icon">∑</span><div><strong>통계 기반 확률 모델</strong><p>시즌 득점·실점과 팀별 공격·수비 지표를 바탕으로 푸아송 분포를 계산합니다. 공식 배당률이나 경기 결과 보장이 아닌 참고용 추정치입니다.</p></div></div>
+      <form class="predict" id="predictForm" novalidate>
+        <div class="search__field predict__match">
+          <label class="search__label" for="predictMatch">예측할 경기</label>
+          <select class="search__input" id="predictMatch" required aria-describedby="predictMessage"></select>
+        </div>
+        <div class="search__field">
+          <label class="search__label" for="homeScore" id="homeScoreLabel">홈 팀 득점</label>
+          <input class="search__input" id="homeScore" type="number" min="0" max="20" inputmode="numeric" required aria-describedby="predictMessage">
+        </div>
+        <div class="search__field">
+          <label class="search__label" for="awayScore" id="awayScoreLabel">원정 팀 득점</label>
+          <input class="search__input" id="awayScore" type="number" min="0" max="20" inputmode="numeric" required aria-describedby="predictMessage">
+        </div>
+        <button class="button button--accent" type="submit">예측 저장</button>
+        <p class="search__error predict__message" id="predictMessage" role="alert"></p>
+      </form>
+      <div class="odds" id="odds" aria-live="polite"></div>
+      <h3 class="record__title">내 예측</h3>
+      <p class="predict__score" id="pickScore"></p>
+      <ul class="history" id="pickList"></ul>
+    </section>
+
+    </div>
+
+    <div class="page-view" data-page-view="lineup" id="page-lineup">
+      <div class="page-heading"><span class="page-heading__eyebrow">TACTICAL BOARD / 05</span><h2 class="page-heading__title">선수 <em>라인업</em></h2><p>포메이션과 선수별 기록을 확인하는 매치데이 전술 보드.</p></div>
+    <section class="section" id="lineup" aria-labelledby="lineupTitle">
+      <h3 class="section__title" id="lineupTitle" tabindex="-1">라인업</h3>
+      <p class="section__note lineup-intro">선수 카드를 선택하면 시즌 출전·득점·도움 기록을 확인할 수 있습니다. 데이터 제공 여부에 따라 예상 또는 공식 라인업으로 표시됩니다.</p>
+      <div id="lineupResult" aria-live="polite">
+        <p class="empty">일정·결과에서 <strong>라인업 보기</strong>, 순위에서 <strong>베스트11</strong>을 누르면 선발과 교체 명단이 여기에 표시됩니다.</p>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>MATCHDAY · 웹퍼블리싱 기말 프로젝트 (비공식 학습용 사이트)</p>
+    <p>데이터: ESPN 공개 JSON(비공식), 백업 데이터: openfootball(퍼블릭 도메인)</p>
+    <p>배경 이미지: MATCHDAY 전용 야간 경기장 비주얼</p>
+  </footer>
+
+  <p class="toast" id="toast" role="status"></p>
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+</body>
+</html>
