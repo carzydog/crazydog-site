@@ -185,7 +185,10 @@ function createCrest(name, className = "") {
   const image = createElement("img", `crest ${className}`);
   image.src = info.logo;
   image.alt = `${koreanName(name)} 엠블럼`;
+  image.width = 32;
+  image.height = 32;
   image.loading = "lazy";
+  image.decoding = "async";
   image.addEventListener("error", () => image.replaceWith(makeText()));
   return image;
 }

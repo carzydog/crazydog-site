@@ -166,6 +166,10 @@ function createPortrait(entry) {
   const image = createElement("img", "avatar");
   image.src = `images/players/${file}.jpg`;
   image.alt = `${entry.athlete.displayName} 초상화`;
+  image.width = 64;
+  image.height = 64;
+  image.loading = "lazy";
+  image.decoding = "async";
   image.addEventListener("error", () => {
     missingPhotos.add(file);
     image.replaceWith(createAvatar(entry));
