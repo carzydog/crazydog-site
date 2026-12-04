@@ -11,7 +11,7 @@
   --accent: #d8b25a;
   --on-accent: #1b1405;
   /* 실제 경기장 사진. 다른 사진을 쓰려면 이 주소만 바꾸기 (예: url("../images/my-photo.jpg")) */
-  --photo: url("https://commons.wikimedia.org/wiki/Special:FilePath/View_of_inside_Anfield_Stadium_from_Anfield_Road_Stand.jpg?width=1920");
+  --photo: url("../images/matchday-night-stadium.webp");
   --gold-light: #f3dc9a;
   --gold-text: #e2bf6a;
   --on-gold: #1b1405;
@@ -551,7 +551,7 @@ body { background:radial-gradient(ellipse at 50% 0%, #14253b 0%, #080f1b 48%, #0
 .nav__list { gap:3px; }
 .nav__link { font-size:.9rem; color:#c5d0df; }
 .nav__link:hover { background:rgba(230,189,98,.14); color:var(--gold-light); transform:none; }
-.hero { min-height:560px; padding:100px 24px 100px; display:flex; align-items:center; position:relative; isolation:isolate; background:linear-gradient(90deg,rgba(3,8,17,.94) 0%,rgba(3,8,17,.72) 48%,rgba(3,8,17,.18) 100%),linear-gradient(0deg,#070d18 0%,transparent 42%),var(--photo) center 42%/cover no-repeat,url("images/stadium.svg") center/cover no-repeat; border-bottom:1px solid rgba(230,189,98,.18); }
+.hero { min-height:560px; padding:100px 24px 100px; display:flex; align-items:center; position:relative; isolation:isolate; background:linear-gradient(90deg,rgba(3,8,17,.94) 0%,rgba(3,8,17,.72) 48%,rgba(3,8,17,.18) 100%),linear-gradient(0deg,#070d18 0%,transparent 42%),var(--photo) center 42%/cover no-repeat,url("../images/stadium.svg") center/cover no-repeat; border-bottom:1px solid rgba(230,189,98,.18); }
 .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 78% 45%,rgba(230,189,98,.12),transparent 38%); }
 .hero::after { content:"MATCHDAY"; position:absolute; z-index:-1; right:3vw; bottom:-.1em; color:rgba(255,255,255,.045); font:900 clamp(5rem,14vw,13rem)/.9 "Oswald",sans-serif; letter-spacing:-.06em; white-space:nowrap; }
 .hero__inner { max-width:1160px; }
@@ -741,7 +741,7 @@ body { color:#edf2f8; }
   --on-gold: #07120a;
   --turf: #35d69a;
   --shadow: 0 22px 70px rgba(0,0,0,.38);
-  --photo: url("../images/matchday-night-stadium.png");
+  --photo: url("../images/matchday-night-stadium.webp");
 }
 body {
   min-height: 100vh;
@@ -790,7 +790,7 @@ body::after {
   background:
     linear-gradient(90deg, rgba(3,8,16,.92) 0%, rgba(3,8,16,.66) 43%, rgba(3,8,16,.12) 100%),
     linear-gradient(0deg, #050a13 0%, transparent 38%),
-    url("../images/matchday-night-stadium.png") center 55% / cover no-repeat;
+    url("../images/matchday-night-stadium.webp") center 55% / cover no-repeat;
   border-bottom: 1px solid rgba(184,243,107,.12);
 }
 .hero__inner { max-width: 1260px; margin: 0; }
@@ -1015,7 +1015,7 @@ body.light .hero {
   background:
     linear-gradient(90deg, rgba(3,8,16,.92) 0%, rgba(3,8,16,.66) 43%, rgba(3,8,16,.12) 100%),
     linear-gradient(0deg, #101b28 0%, transparent 38%),
-    url("../images/matchday-night-stadium.png") center 55% / cover no-repeat;
+    url("../images/matchday-night-stadium.webp") center 55% / cover no-repeat;
 }
 body.light .hero-feature,
 body.light .ticker {
